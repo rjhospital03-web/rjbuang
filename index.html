@@ -25,6 +25,7 @@ body{
 }
 
 /* Floating Pictures */
+
 .floating-photo{
     position:absolute;
     width:80px;
@@ -119,13 +120,19 @@ button:hover{
 }
 
 .gallery{
-    display:grid;
-    grid-template-columns:repeat(2,1fr);
-    gap:15px;
-    margin-bottom:20px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:25px;
+    flex-wrap:wrap;
+    margin-bottom:70px;
 }
 
-.gallery img{
+.photo-box{
+    position:relative;
+}
+
+.photo-box img{
     width:180px;
     height:180px;
     object-fit:cover;
@@ -133,10 +140,32 @@ button:hover{
     border:4px solid white;
     box-shadow:0 8px 20px rgba(0,0,0,0.3);
     transition:0.3s;
+    cursor:pointer;
 }
 
-.gallery img:hover{
+.photo-box img:hover{
     transform:scale(1.05);
+}
+
+.message{
+    position:absolute;
+    left:50%;
+    transform:translateX(-50%);
+    bottom:-20px;
+    background:white;
+    color:#ff4d6d;
+    padding:10px;
+    border-radius:12px;
+    width:190px;
+    font-size:14px;
+    opacity:0;
+    transition:0.4s;
+    box-shadow:0 5px 15px rgba(0,0,0,0.2);
+}
+
+.photo-box.active .message{
+    opacity:1;
+    bottom:-60px;
 }
 
 /* LETTER PAGE */
@@ -263,22 +292,33 @@ button:hover{
 
 <div class="gallery-page" id="galleryPage">
 
-    <h1>💖  Favorites PICS 💖</h1>
+    <h1>💖 Favorite Pics 💖</h1>
 
     <div class="gallery">
 
-        <img src="img/moira.jpg">
+        <div class="photo-box" onclick="toggleMessage(this)">
+            <img src="img/moira.jpg">
+            <div class="message">You are always my favorite person ❤️</div>
+        </div>
 
+        <div class="photo-box" onclick="toggleMessage(this)">
+            <img src="img/moira2.jpg">
+            <div class="message">Your are so pretty baby 💖</div>
+        </div>
 
-        <img src="img/moira2.jpg">
+        <div class="photo-box" onclick="toggleMessage(this)">
+            <img src="img/moira3.jpg">
+            <div class="message">Every moment with you feels like special</div>
+        </div>
 
-        <img src="img/moira3.jpg">
-
-        <img src="img/moira4.jpg">
+        <div class="photo-box" onclick="toggleMessage(this)">
+            <img src="img/moira4.jpg">
+            <div class="message">You are so kind 💌</div>
+        </div>
 
     </div>
 
-    <button onclick="openLetterPage()">💌</button>
+    <button onclick="openLetterPage()">💌 Open Letter</button>
 
 </div>
 
@@ -288,13 +328,13 @@ button:hover{
 
     <div class="big-heart">❤️</div>
 
-    <h2>To My Love</h2>
+    <h2>Happy Birthday!</h2>
 
     <p>
-        Hi lods,
+        Happy Birthday Baby,
         <br><br>
 
-        I just want you to know how much you mean to me.
+         I just want you to know how much you mean to me.
         Every moment with you feels special, and every smile
         you give makes my day complete.
         <br><br>
@@ -322,7 +362,6 @@ button:hover{
 
     <audio id="bgMusic" loop preload="auto">
         <source src="audio/Panaginip.mp3" type="audio/mpeg">
-        Your browser does not support the audio element.
     </audio>
 
 </div>
@@ -341,8 +380,8 @@ function checkPassword(){
 
         document.getElementById("galleryPage").style.display = "block";
 
-        // Hide floating photos on gallery page
-        document.querySelectorAll('.floating-photo').forEach(img => img.style.display = 'none');
+        document.querySelectorAll('.floating-photo')
+        .forEach(img => img.style.display = 'none');
 
     }
 
@@ -354,19 +393,27 @@ function checkPassword(){
 
 }
 
+function toggleMessage(element){
+
+    element.classList.toggle("active");
+
+}
+
 function openLetterPage(){
 
     document.getElementById("galleryPage").style.display = "none";
 
     document.getElementById("letterPage").style.display = "block";
 
-    // Keep floating photos hidden on letter page
-    document.querySelectorAll('.floating-photo').forEach(img => img.style.display = 'none');
+    document.querySelectorAll('.floating-photo')
+    .forEach(img => img.style.display = 'none');
 
-    // Play background music
     const music = document.getElementById('bgMusic');
-    if (music) {
-        music.play().catch(e => console.log('Audio play failed:', e));
+
+    if(music){
+
+        music.play().catch(e => console.log(e));
+
     }
 
 }
